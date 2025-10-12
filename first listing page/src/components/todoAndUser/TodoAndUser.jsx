@@ -1,28 +1,20 @@
-import { useState } from 'react';
-import { getUserData, getTodoData, handleChange } from '../../common.jsx';
+import { useContext } from 'react';
+import { TodoUserContext } from '../../store/todoUserContext.jsx';
+import { handleChange } from '../../common.jsx';
 import { UserItem } from '../users/UserItem.jsx';
 import { TodoItem } from '../todos/TodoItem.jsx';
 
-const fetchData = async () => {
-    const [userData, todoData] = await Promise.all([getUserData(), getTodoData()]);
-    return { userData, todoData };
-};
-
-const { userData, todoData } = await fetchData();
-const combinedData = [...userData, ...todoData];
-combinedData.sort(() => Math.random() - 0.5);
-
 const TodoAndUser = () => {
-    const [data, setData] = useState(combinedData);
+    const todoUserState = useContext(TodoUserContext);
 
     return (
         <div>
             {
-                data.map(item => (
+                todoUserState && todoUserState.todoUserContext.map(item => (
                     item.type === 'user' ? (
-                        <UserItem key={`user-${item.id}`} user={item} onChange={(isActive) => setData(handleChange(item.id, isActive, data))} />
+                        <UserItem key={`user-${item.id}`} user={item} onChange={(isActive) => todoUserState.setTodoUserContext(handleChange(item.id, isActive, todoUserState.todoUserContext))} />
                     ): (
-                        <TodoItem key={`todo-${item.id}`} todo={item} onComplete={() => setData(handleChange(item.id, item.isCompleted, data))} />
+                        <TodoItem key={`todo-${item.id}`} todo={item} onComplete={() => todoUserState.setTodoUserContext(handleChange(item.id, item.isCompleted, todoUserState.todoUserContext))} />
                     )
                 ))
             }

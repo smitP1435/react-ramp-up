@@ -1,17 +1,19 @@
+import { Link } from "react-router-dom";
+
 export default function Header() {
   return (
     <header style={{ display: 'flex', alignItems: 'center', padding: '10px', backgroundColor: '#f0f0f0', gap:'20px' }}>
         <h3>
-            <a href="/">Home</a>
+            <Link to="/">Home</Link>
         </h3>
         <h3>
-            <a href="/user">Users</a>
+            <Link to="/user">User</Link>
         </h3>
         <h3>
-            <a href="/todo">Todo</a>
+            <Link to="/todo">Todo</Link>
         </h3>
         <h3>
-            <a href="/todoAndUser">Todo & User</a>
+            <Link to="/todoAndUser">TodoUser</Link>
         </h3>
     </header>
   );
